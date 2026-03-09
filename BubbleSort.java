@@ -13,8 +13,8 @@ public class BubbleSort {
         // la cantidad de elementos del array
         int n = arr.length;
         // optimiza el ordenamiento
-        // optimizado = 18 comparaciones
-        // sin optimizar = 21 comparaciones
+        // optimizado = 18 - 24 (sin restar 1) comparaciones
+        // sin optimizar = 21 - 36 (sin restar 1) comparaciones
         boolean swapped;
         // contador de comparaciones
         int contador = 0;
@@ -24,12 +24,13 @@ public class BubbleSort {
             swapped = false;
             System.out.print("\n---Ciclo externo " + i + " = ---\n");
             // ciclo que muestra el array actualizado
-            for (int k = 0; k < n; k++){
-                System.out.print(arr[k] + " ");
+            for (int k : arr){
+                System.out.print(k + " ");
             }
             // para indice 2
             // ciclo que realiza las comparaciones adyacentes
-            for (int j = 0; j < n - i - 1; j++) {
+            // evita revisar elementos ordenados
+            for (int j = 0; j < n -i -1 ; j++) {
                 // si el anterior es mayor entonces cambian de lugar
                 if (arr[j] > arr[j + 1]) {
                     System.out.print("\n   " + arr[j] + " >  " + arr[j+1] + " (swap)");
@@ -50,7 +51,7 @@ public class BubbleSort {
                 System.out.print("   Contador = " + contador);
                 
             }
-            // si no hubo ordenacion rompe
+            // si no hubo ordenacion en el ciclo interno rompe el ciclo externo
             if (!swapped){
                 break;
             }
@@ -70,7 +71,7 @@ public class BubbleSort {
         bubbleSort(arr);
         // imprime la array ordenada
         System.out.print("\nOrdenado: ");
-        // for(int i=0;i<arr.length;i++)
+        // for(int i=0; i<arr.length; i++)
         for (int num : arr) {
             System.out.print( num + " ");
         }
