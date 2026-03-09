@@ -12,17 +12,21 @@ public class BubbleSort {
     public static void bubbleSort(int[] arr) {
         // la cantidad de elementos del array
         int n = arr.length;
+        // optimiza el ordenamiento
+        boolean swapped;
         // para indice hasta numero del array menos 1 suma 1
         // pasa por cada elemento, 
         for (int i = 0; i < n - 1; i++) {
+            swapped = false;
             System.out.print("\n---Ciclo externo " + i + " = ---\n");
-            // ciclo que muestra el estado del array
+            // ciclo que muestra el array actualizado
             for (int k = 0; k < n; k++){
                 System.out.print(arr[k] + " ");
             }
             // para indice 2
-            // realiza las comparaciones
+            // ciclo que realiza las comparaciones adyacentes
             for (int j = 0; j < n - i - 1; j++) {
+                // si el anterior es mayor entonces cambian de lugar
                 if (arr[j] > arr[j + 1]) {
                     System.out.print("\n   " + arr[j] + " >  " + arr[j+1] + " (swap)");
                     // variable temporal, guarda al mayor
@@ -31,10 +35,17 @@ public class BubbleSort {
                     arr[j] = arr[j + 1];
                     // variable del menor, recibe al mayor
                     arr[j + 1] = temp;
+                    // guarda que hubo ordenacion
+                    swapped = true;
                 }
                 else {
                     System.out.print("\n   " + arr[j] + " <= " + arr[j+1]);
                 }
+                
+            }
+            // si no hubo ordenacion rompe
+            if (!swapped){
+                break;
             }
         }
     }
