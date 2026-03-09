@@ -13,7 +13,11 @@ public class BubbleSort {
         // la cantidad de elementos del array
         int n = arr.length;
         // optimiza el ordenamiento
+        // optimizado = 18 comparaciones
+        // sin optimizar = 21 comparaciones
         boolean swapped;
+        // contador de comparaciones
+        int contador = 0;
         // para indice hasta numero del array menos 1 suma 1
         // pasa por cada elemento, 
         for (int i = 0; i < n - 1; i++) {
@@ -37,10 +41,13 @@ public class BubbleSort {
                     arr[j + 1] = temp;
                     // guarda que hubo ordenacion
                     swapped = true;
+                    contador += 1;
                 }
                 else {
                     System.out.print("\n   " + arr[j] + " <= " + arr[j+1]);
+                    contador += 1;
                 }
+                System.out.print("   Contador = " + contador);
                 
             }
             // si no hubo ordenacion rompe
