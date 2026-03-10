@@ -1,7 +1,32 @@
-Requerimientos
+--- Requerimientos ---
 
-Diseño
+--- Diseño ---
 
-Codigo (pseudocodigo)
+--- Codigo (pseudocodigo) ---
+crea array(a)
+contabiliza numeroIndices(ni) del array
+para (i=0; i<ni-1; i++){
+	para (j=0; j<i; j++){
+		si (a[j] > a[j+1]){
+			tem = a[j]
+			a[j] = a[j+1]
+			a[j+1] = tem
+		}
+	}
+}
 
-Pruebas
+--- Pruebas ---
+se ingresan 7 numeros: 
+52, 18, 43, 21, 89, 37, 60
+
+el algoritmo no esta optimizado
+comparaciones = 36
+cambios = 8
+
+si en el ciclo interno se agrega -i
+comparaciones = 21
+cambios = 8
+
+si en el ciclo externo se agrega break
+comparaciones = 18
+cambios = 8
