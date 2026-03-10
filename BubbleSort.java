@@ -18,6 +18,8 @@ public class BubbleSort {
         boolean swapped;
         // contador de comparaciones
         int contador = 0;
+        // contador de cambios
+        int swapp = 0;
         // para indice hasta numero del array menos 1 suma 1
         // pasa por cada elemento, 
         for (int i = 0; i < n - 1; i++) {
@@ -31,6 +33,7 @@ public class BubbleSort {
             // ciclo que realiza las comparaciones adyacentes
             // evita revisar elementos ordenados
             for (int j = 0; j < n -i -1 ; j++) {
+                //for (int j = 0; j < n -i -1 ; j++) {
                 // si el anterior es mayor entonces cambian de lugar
                 if (arr[j] > arr[j + 1]) {
                     System.out.print("\n   " + arr[j] + " >  " + arr[j+1] + " (swap)");
@@ -43,12 +46,14 @@ public class BubbleSort {
                     // guarda que hubo ordenacion
                     swapped = true;
                     contador += 1;
+                    swapp += 1;
                 }
                 else {
                     System.out.print("\n   " + arr[j] + " <= " + arr[j+1]);
                     contador += 1;
                 }
-                System.out.print("   Contador = " + contador);
+                System.out.print(" Comp = " + contador);
+                System.out.print(" Camb = " + swapp);
                 
             }
             // si no hubo ordenacion en el ciclo interno rompe el ciclo externo
